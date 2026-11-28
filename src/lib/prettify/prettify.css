@@ -1,0 +1,23 @@
+/* VexoStream v25 Ink-Room Prism Syntax Theme for Oryvex CRX Viewer */
+code[class*="language-"], pre[class*="language-"] {
+  color: #f4f5f8;
+  background: transparent;
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 13px;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.68;
+  tab-size: 4;
+}
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #777a83; font-style: italic; }
+.token.punctuation { color: #abaeb6; }
+.token.property, .token.tag, .token.boolean, .token.number, .token.constant, .token.symbol, .token.deleted { color: #f5ae39; }
+.token.selector, .token.attr-name, .token.string, .token.char, .token.builtin, .token.inserted { color: #51c672; }
+.token.operator, .token.entity, .token.url, .language-css .token.string, .style .token.string { color: #60b0ff; }
+.token.atrule, .token.attr-value, .token.keyword { color: #378eff; font-weight: 500; }
+.token.function, .token.class-name { color: #93c5fd; }
+.token.regex, .token.important, .token.variable { color: #fa8927; }
+.token.important, .token.bold { font-weight: 600; }

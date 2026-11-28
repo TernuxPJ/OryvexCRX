@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' data: blob:; connect-src https: http: data: blob:">
+<title>Oryvex CRX Viewer — Browser Extension Source Inspector</title>
+<meta name="description" content="Inspect, search, beautify, verify signatures, and download source code of Chrome, Edge, Firefox, and Opera browser extensions directly in your browser.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#04060a">
+<link rel="icon" type="image/png" href="icons/128.png">
+<link rel="preload" as="font" type="font/ttf" href="fonts/Geist-Regular.ttf" crossorigin>
+<link rel="preload" as="font" type="font/ttf" href="fonts/Geist-SemiBold.ttf" crossorigin>
+<link rel="preload" as="font" type="font/ttf" href="fonts/GeistMono-Regular.ttf" crossorigin>
+<link rel="stylesheet" type="text/css" href="css/tokens.css?v=20261128v12">
+<link rel="stylesheet" type="text/css" href="css/layout.css?v=20261128v12">
+<link rel="stylesheet" type="text/css" href="css/hero.css?v=20261128v12">
+<link rel="stylesheet" type="text/css" href="css/loader.css?v=20261128v12">
+<link rel="stylesheet" type="text/css" href="css/viewer.css?v=20261128v12">
+<link rel="stylesheet" type="text/css" href="lib/prettify/prettify.css?v=20261128v12">
+</head>
+<body>
+<div id="top-bar">
+    <a class="ox-brand" href="./" title="Oryvex CRX Viewer">
+        <span class="ox-brand-mark"><img src="icons/128.png" alt="Oryvex CRX"></span>
+        <span class="ox-brand-text">
+            <span class="ox-brand-title">Oryvex <span>CRX</span></span>
+            <span class="ox-brand-sub">Source Inspector</span>
+        </span>
+    </a>
+    <form>
+        <input type="text" id="file-filter" placeholder="filter (regex) ! search content"
+title="File filter (case-insensitive). Formats:
+1. [filename filter regexp]
+2. [filename filter regexp]!file content search term (case-insensitive)
+3. [filename filter regexp]!case:file content search term (case-sensitive)
+4. [filename filter regexp]!regexp:filter content regexp (case-sensitive)
+5. [filename filter regexp]!iregexp:filter content regexp (case-insensitive)" list="file-filter-patterns">
+        <label title="Filter: Images">
+            <input type="checkbox" data-filter-type="images">
+            <span class="filter-label-description">Images</span>
+            <span class="gcount"></span>
+        </label>
+        <label title="Filter: JavaScript code">
+            <input type="checkbox" data-filter-type="code">
+            <span class="filter-label-description">Code</span>
+            <span class="gcount"></span>
+        </label>
+        <label title="Filter: HTML, CSS">
+            <input type="checkbox" data-filter-type="markup">
+            <span class="filter-label-description">Markup</span>
+            <span class="gcount"></span>
+        </label>
+        <label title="Filter: Translations">
+            <input type="checkbox" data-filter-type="locales">
+            <span class="filter-label-description">Locales</span>
+            <span class="gcount"></span>
+        </label>
+        <label title="Filter: Other files">
+            <input type="checkbox" data-filter-type="misc">
+            <span class="filter-label-description">Misc</span>
+            <span class="gcount"></span>
+        </label>
+    </form>
+    <span id="file-filter-feedback"></span>
+    <div class="ox-top-actions">
+        <a id="webstore-link">Listing</a>
+        <a id="download-link">Download ZIP</a>
+        <a id="download-link-crx">CRX</a>
+        <a id="open-crxviewer" href="?">Open</a>
+    </div>
+</div>
+
+<div id="ox-loader-overlay" aria-live="polite">
+    <div class="ox-loader-card">
+        <div class="ox-loader-head">
+            <div id="ox-loader-ring" class="ox-loader-ring"></div>
+            <div>
+                <h2 id="ox-loader-title" class="ox-loader-title">Fetching Extension Package</h2>
+                <p id="ox-loader-sub" class="ox-loader-sub">Connecting to Oryvex Edge Relay...</p>
+            </div>
+        </div>
+        <div class="ox-loader-bar-track">
+            <div id="ox-loader-bar-fill" class="ox-loader-bar-fill indeterminate"></div>
+        </div>
+        <div class="ox-loader-stats">
+            <span id="ox-loader-bytes">Authenticating...</span>
+            <span id="ox-loader-pct">...</span>
+        </div>
+        <div class="ox-loader-steps">
+            <div id="ox-step-1" class="ox-step active"><span class="ox-step-dot"></span><span>Proxy Auth</span></div>
+            <div id="ox-step-2" class="ox-step"><span class="ox-step-dot"></span><span>Download</span></div>
+            <div id="ox-step-3" class="ox-step"><span class="ox-step-dot"></span><span>Unpack CRX</span></div>
+        </div>
+    </div>
+</div>
+
+<div id="advanced-open">
+    <div class="ox-hero-head">
+        <div class="ox-hero-badge">Client-Side · Licensed Edge Relay</div>
+        <h1>Inspect any browser extension <span>instantly.</span></h1>
+        <p>Paste a Chrome Web Store, Firefox Add-ons, Edge, or Opera extension URL—or open a local <code>.crx</code>, <code>.xpi</code>, or <code>.zip</code> package to explore source code, beautify scripts, and verify hashes.</p>
+    </div>
+
+    <form id="advanced-open-form">
+        <div class="ox-url-row">
+            <input type="url" placeholder="Paste Chrome Web Store, Firefox AMO, Edge, Opera, or .crx/.zip URL..." name="crx">
+            <input type="submit" value="Inspect Extension">
+        </div>
+        <div class="ox-file-drop">
+            <span>Or open a local <strong>.crx</strong>, <strong>.xpi</strong>, <strong>.nex</strong>, or <strong>.zip</strong> package directly from your device</span>
+            <input type="file">
+        </div>
+    </form>
+
+    <div class="ox-builders-grid">
+        <form id="advanced-open-cws-extension" class="site-specific-form">
+            <h3>Chrome Web Store Direct Package Builder</h3>
+            <div title="32-character Extension ID from a Chrome Web Store URL">
+                <span class="labeltext">Extension ID</span>
+                <input type="text" pattern="[a-p]{32}" name="xid" placeholder="32-characters, a-p" required>
+            </div>
+            <div>
+                <span class="labeltext">Operating System</span>
+                <label><input type="radio" name="os" value="win"> Windows</label>
+                <label><input type="radio" name="os" value="linux"> Linux</label>
+                <label><input type="radio" name="os" value="mac"> macOS</label>
+                <label><input type="radio" name="os" value="cros"> Chrome OS</label>
+                <label><input type="radio" name="os" value="openbsd"> BSD</label>
+                <label><input type="radio" name="os" value="android"> Android</label>
+            </div>
+            <div>
+                <span class="labeltext">Architecture</span>
+                <label><input type="radio" name="arch" value="x86-64"> x86-64</label>
+                <label><input type="radio" name="arch" value="arm64"> ARM64</label>
+                <label><input type="radio" name="arch" value="arm"> ARM</label>
+                <label><input type="radio" name="arch" value="x86-32"> x86-32</label>
+                <label><input type="radio" name="arch" value="mips"> MIPS</label>
+                <label><input type="radio" name="arch" value="mips64"> MIPS64</label>
+                <label><input type="radio" name="arch" value="riscv64"> riscv64</label>
+            </div>
+            <div>
+                <span class="labeltext">Chrome Version</span>
+                <input type="text" pattern="[0-9]{1,5}(\.[0-9]{1,5}){3}" name="prodversion">
+            </div>
+            <div class="submit-if-valid" hidden>
+                <input type="submit" value="View Extension Source">
+                <a href="">Open Chrome Web Store Listing</a>
+            </div>
+        </form>
+
+        <form id="advanced-open-amo-extension" class="site-specific-form">
+            <h3>Firefox Add-ons (AMO) Package Lookup</h3>
+            <div>
+                <span class="labeltext">Add-on Slug or ID</span>
+                <input type="text" pattern="[^/]+" name="amoslugorid" placeholder="slug from AMO URL or add-on ID" required>
+                <input type="submit" value="Search AMO">
+            </div>
+            <div>
+                <div class="amodescription"></div>
+                <ul class="amoxpilist"></ul>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="left-panel">
+    <div class="content">
+        <ol id="file-list"></ol>
+        <div class="total-size-wrapper" hidden>
+            Total Size: <span id="total-size"></span>
+        </div>
+    </div>
+</div>
+<div id="right-panel">
+    <div id="source-toolbar"></div>
+    <div id="source-code">
+        <div id="initial-status">Ready to inspect an extension package. Click <strong>Open</strong> above to load a URL or local file.</div>
+    </div>
+</div>
+
+<footer>
+    <span><strong>Oryvex CRX Viewer</strong> · Created by Muvixo</span>
+    <span><a href="https://github.com/TernuxPJ/OryvexCRX" target="_blank" rel="noopener">GitHub Repository</a></span>
+</footer>
+
+<datalist id="file-filter-patterns">
+    <option value="\.js$" label="JavaScript">
+    <option value="\.css$" label="CSS">
+    <option value="\.html?$" label="HTML">
+    <option value="\.(js|css|html)$" label="JS / CSS / HTML">
+    <option value="!chrome." label="Files containing chrome.">
+    <option value="!regexp:(chrome|browser)\." label="Regexp file search">
+    <option value="\.html$!http:" label="All HTML files containing http:">
+</datalist>
+
+<script src="proxy-config.js?v=20261128v12"></script>
+<script src="oryvex-loader.js?v=20261128v12"></script>
+<script src="lib/zip.js/zip.js"></script>
+<script src="lib/zip.js/mime-types.js"></script>
+<script src="lib/efficienttextwriter.js"></script>
+<script src="lib/uint8arraywriter.js"></script>
+<script src="lib/crx-to-zip.js?v=20261128v12"></script>
+<script src="chrome-platform-info.js"></script>
+<script src="cws_pattern.js?v=20261128v12"></script>
+<script src="lib/beautify/beautify.js"></script>
+<script src="lib/beautify/minify.json.js"></script>
+<script src="lib/prettify/prism.js" data-manual></script>
+<script src="lib/prettify/prism-source-extensions.js"></script>
+<script src="lib/sha256.js"></script>
+<script src="lib/spark-md5.min.js"></script>
+<script src="lib/modern-crypto.js"></script>
+<script src="search-tools.js"></script>
+<script src="asn1lite.js"></script>
+<script src="mozcose.js"></script>
+<script src="crxviewer.js?v=20261128v12"></script>
+
+</body>
+</html>

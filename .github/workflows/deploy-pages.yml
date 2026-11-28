@@ -1,0 +1,53 @@
+name: Deploy Oryvex CRX Viewer to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inject BACKEND_URL & LICENSE into proxy-config.js (never committed to Git)
+        env:
+          BACKEND_URL: ${{ secrets.BACKEND_URL || vars.BACKEND_URL }}
+          LICENSE: ${{ secrets.LICENSE || vars.LICENSE }}
+        run: |
+          python3 - << 'PY'
+          import json, os
+          url = (os.environ.get("BACKEND_URL") or "").strip().rstrip("/")
+          lic = (os.environ.get("LICENSE") or "").strip()
+          with open("src/proxy-config.js", "w", encoding="utf-8") as f:
+              f.write(f"window.ORYVEX_PROXY_URL = {json.dumps(url)};\n")
+              f.write(f"window.ORYVEX_LICENSE = {json.dumps(lic)};\n")
+          print("BACKEND_URL:", "configured" if url else "empty")
+          print("LICENSE:", f"configured ({len(lic)} chars)" if lic else "empty")
+          PY
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload src/ artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./src"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

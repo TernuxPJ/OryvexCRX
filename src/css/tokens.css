@@ -1,0 +1,104 @@
+/* Oryvex CRX Viewer · Modular Tokens, Bundled Fonts & Rack-Focus Motion (VexoStream v25) */
+@font-face { font-family: "Geist"; src: url("../fonts/Geist-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../fonts/Geist-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../fonts/Geist-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../fonts/Geist-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+
+@font-face { font-family: "Geist Mono"; src: url("../fonts/GeistMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../fonts/GeistMono-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../fonts/GeistMono-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+
+@font-face { font-family: "Vazirmatn"; src: url("../fonts/Vazirmatn-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D; }
+@font-face { font-family: "Vazirmatn"; src: url("../fonts/Vazirmatn-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D; }
+@font-face { font-family: "Vazirmatn"; src: url("../fonts/Vazirmatn-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D; }
+@font-face { font-family: "Vazirmatn"; src: url("../fonts/Vazirmatn-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D; }
+
+@font-face { font-family: "VexoArabic"; src: url("../fonts/NotoSansArabic-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D; }
+@font-face { font-family: "VexoArabic"; src: url("../fonts/NotoSansArabic-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200D; }
+
+:root, html[data-theme="dark"] {
+  color-scheme: dark;
+  --font-sans: "Geist", "Vazirmatn", "VexoArabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "Vazirmatn", "VexoArabic", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #04060a;
+  --panel: #0b0d13;
+  --well: #12151c;
+  --well-2: #1c1f27;
+  --line: #20232a;
+  --text: #f4f5f8;
+  --text-2: #abaeb6;
+  --text-3: #777a83;
+  --blue: #378eff;
+  --blue-hover: #4ca1ff;
+  --link: #60b0ff;
+  --green: #51c672;
+  --amber: #f5ae39;
+  --orange: #fa8927;
+  --red: #f85452;
+
+  --bg-rgb: 4, 6, 10;
+  --panel-rgb: 11, 13, 19;
+  --well-rgb: 18, 21, 28;
+  --text-rgb: 244, 245, 248;
+  --blue-rgb: 55, 142, 255;
+  --green-rgb: 81, 198, 114;
+  --amber-rgb: 245, 174, 57;
+  --red-rgb: 248, 84, 82;
+
+  --blue-tint: rgba(var(--blue-rgb), .16);
+  --ring: rgba(255, 255, 255, .07);
+  --ring-strong: rgba(255, 255, 255, .14);
+  --glow: rgba(var(--blue-rgb), .42);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px -10px rgba(0, 0, 0, .6);
+  --shadow-lift: 0 26px 50px -24px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .04);
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+
+  --top-h: 64px;
+  --foot-h: 36px;
+  --sidebar-w: 304px;
+  --pad: 24px;
+
+  --ease: cubic-bezier(.3, .1, .3, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --spring: cubic-bezier(.32, .72, 0, 1);
+  --pop: cubic-bezier(.34, 1.45, .64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+::selection { background: rgba(var(--blue-rgb), .32); color: #fff; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0; padding: 0; height: 100%; width: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow: hidden;
+}
+
+button, input, select, textarea, optgroup { font-family: var(--font-sans); color: inherit; }
+code, pre, kbd, samp { font-family: var(--font-mono); }
+a { color: var(--link); text-decoration: none; transition: color .18s ease; }
+a:hover { color: var(--blue-hover); text-decoration: underline; text-underline-offset: 3px; }
+img, svg { max-width: 100%; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--well-2); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); border: 2px solid transparent; background-clip: content-box; }
+
+@keyframes itemIn { from { opacity: 0; filter: blur(6px); transform: scale(.97); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes cardIn { from { opacity: 0; filter: blur(10px); transform: scale(.95); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes shimmer { from { background-position: 180% 0; } to { background-position: -80% 0; } }
+@keyframes oxSpin { to { transform: rotate(360deg); } }

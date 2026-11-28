@@ -1,0 +1,113 @@
+/* Oryvex CRX Viewer · Topbar, Split Shell & Responsive Breakpoints */
+#top-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 110;
+  height: var(--top-h);
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 var(--pad);
+  background: rgba(var(--bg-rgb), .86);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  border-bottom: 1px solid var(--line);
+}
+
+.ox-brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 36px; flex: none; margin-right: 4px;
+  text-decoration: none !important; color: var(--text);
+}
+.ox-brand-mark {
+  width: 32px; height: 32px; flex: none; border-radius: 10px;
+  overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--well);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 6px 16px -6px var(--glow);
+  transition: transform .42s var(--pop);
+}
+.ox-brand:hover .ox-brand-mark { transform: scale(1.07); }
+.ox-brand-mark img { width: 32px; height: 32px; display: block; object-fit: cover; }
+.ox-brand-text { display: flex; flex-direction: column; line-height: 1.06; }
+.ox-brand-title { font-weight: 600; font-size: 16px; letter-spacing: -.025em; color: var(--text); white-space: nowrap; }
+.ox-brand-title span { color: var(--blue); font-weight: 700; }
+.ox-brand-sub { font-family: var(--font-mono); font-size: 9.5px; font-weight: 500; color: var(--text-3); letter-spacing: .06em; text-transform: uppercase; }
+
+#top-bar form {
+  display: flex; align-items: center; gap: 6px;
+  flex: 1 1 auto; min-width: 0;
+  overflow-x: auto; scrollbar-width: none; padding: 2px 0;
+}
+#top-bar form::-webkit-scrollbar { display: none; }
+
+#file-filter {
+  flex: 1 1 200px; min-width: 150px; max-width: 320px; height: 36px;
+  padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--panel);
+  color: var(--text); font-family: var(--font-mono); font-size: 12px;
+  box-shadow: inset 0 1px 0 var(--ring);
+  transition: border-color .2s ease, box-shadow .25s ease, background-color .2s ease;
+}
+#file-filter::placeholder { color: var(--text-3); }
+#file-filter:focus { border-color: var(--blue); background: var(--bg); box-shadow: 0 0 0 3px rgba(var(--blue-rgb), .20); outline: none; }
+
+#top-bar label {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--panel);
+  color: var(--text-2); font-size: 12.5px; font-weight: 500;
+  cursor: pointer; white-space: nowrap; flex: none;
+  transition: border-color .18s ease, color .18s ease, background-color .18s ease;
+}
+#top-bar label:hover { border-color: var(--ring-strong); background: var(--well); color: var(--text); }
+#top-bar label:has(input:checked) { border-color: rgba(var(--blue-rgb), .45); background: var(--blue-tint); color: var(--text); }
+#top-bar label input[type="checkbox"] { accent-color: var(--blue); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+#top-bar .gcount { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+#top-bar .gcount:not(:empty)::before { content: "("; }
+#top-bar .gcount:not(:empty)::after { content: ")"; }
+
+#file-filter-feedback { font-family: var(--font-mono); font-size: 11.5px; color: var(--link); white-space: nowrap; flex: none; }
+
+.ox-top-actions { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+
+#webstore-link, #download-link, #download-link-crx, #open-crxviewer {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 34px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--panel);
+  color: var(--text); font-size: 13px; font-weight: 500;
+  text-decoration: none !important; white-space: nowrap; flex: none; cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .25s ease, transform .28s var(--pop);
+}
+#webstore-link:hover, #download-link-crx:hover, #open-crxviewer:hover { border-color: var(--ring-strong); background: var(--well); }
+#webstore-link:active, #download-link:active, #download-link-crx:active, #open-crxviewer:active { transform: scale(.96); transition-duration: .1s; }
+#download-link {
+  background: var(--blue); border-color: transparent; color: #fff; font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 6px 18px -10px var(--glow);
+}
+#download-link:hover { background: var(--blue-hover); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 10px 26px -10px var(--glow); }
+#webstore-link:not([href]), #download-link:not([href]), #download-link-crx:not([href]) { opacity: .38; pointer-events: none; }
+
+footer {
+  position: fixed; left: 0; right: 0; bottom: 0; height: var(--foot-h); z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0 var(--pad);
+  background: var(--panel); border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--text-3);
+}
+footer strong { color: var(--text-2); font-weight: 600; }
+footer a { color: var(--text-2); }
+footer a:hover { color: var(--link); }
+
+@media (max-width: 1099px) {
+  :root { --sidebar-w: 252px; --pad: 16px; }
+  .ox-brand-sub { display: none; }
+}
+@media (max-width: 719px) {
+  :root { --top-h: 108px; --pad: 14px; }
+  #top-bar { height: var(--top-h); flex-wrap: wrap; align-content: center; padding: 8px var(--pad); gap: 8px; }
+  .ox-brand { order: 1; }
+  .ox-top-actions { order: 2; margin-left: auto; }
+  #top-bar form { order: 3; flex: 1 0 100%; }
+  #file-filter { min-width: 140px; max-width: none; }
+  #webstore-link, #download-link-crx { display: none; }
+}
+@media (max-width: 479px) {
+  #download-link, #open-crxviewer { padding: 0 12px; font-size: 12px; }
+  footer { font-size: 11px; }
+}

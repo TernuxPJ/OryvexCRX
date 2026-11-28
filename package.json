@@ -1,0 +1,11 @@
+{
+  "name": "oryvex-crx-viewer",
+  "version": "2.0.0",
+  "description": "Oryvex CRX Viewer \u2014 Modern Obsidian Browser Extension Source Inspector & Downloader",
+  "author": "Muvixo (TernuxPJ)",
+  "license": "MPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TernuxPJ/OryvexCRX.git"
+  }
+}
