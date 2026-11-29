@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Backend-Private%20Edge%20Worker-378eff?style=for-the-badge&labelColor=0b0d13" alt="Backend" /> <img src="https://img.shields.io/badge/Theme-VexoStream%20v25-51c672?style=for-the-badge&labelColor=0b0d13" alt="Theme" /> <img src="https://img.shields.io/badge/License-MPL--2.0-f5ae39?style=for-the-badge&labelColor=0b0d13" alt="License" />
+  <img src="https://img.shields.io/badge/Backend-Private%20Edge%20Worker-378eff?style=for-the-badge&labelColor=0b0d13" alt="Backend" /> <img src="https://img.shields.io/badge/License-MPL--2.0-f5ae39?style=for-the-badge&labelColor=0b0d13" alt="License" />
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ Unlike legacy tools that rely on fragile public CORS proxies, Oryvex CRX Viewer 
 
 - **Instant In-Browser Source Audit:** Browse manifests, background service workers, scripts, stylesheets, and assets directly in your browser.
 - **Private License-Protected Worker:** Dedicated Cloudflare Worker backend replacing unreliable third-party CORS proxies.
-- **VexoStream v25 Dark Viewer:** Modular CSS architecture, custom animated download loader, and thirteen locally bundled Geist and Vazirmatn fonts.
+- **Dark Code Viewer:** Modular CSS architecture, custom animated download loader, and thirteen locally bundled Geist and Vazirmatn fonts.
 
 ## Design & Architecture
 
