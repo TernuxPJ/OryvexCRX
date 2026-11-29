@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/TernuxPJ/OryvexCRX/main/icon.png" alt="Oryvex CRX Logo" width="120" />
+  <img src="docs/logo.png" alt="Oryvex CRX Logo" width="128" />
 </p>
 
 <h1 align="center">Oryvex CRX Viewer</h1>
